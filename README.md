@@ -23,10 +23,10 @@ A full-stack web application for tracking daily activity and health metrics thro
 
 Planned
 
-[ ] Forms for logging meals, workouts and activity manually
-[ ] User accounts and authentication
-[ ] Dashboard driven by each user's own data
-[ ] Personal goal setting and progress tracking
+[ ] Forms for logging meals, workouts and activity manually.
+[ ] User accounts and authentication.
+[ ] Dashboard driven by each user's own data.
+[ ] Personal goal setting and progress tracking.
 
 ---
 
