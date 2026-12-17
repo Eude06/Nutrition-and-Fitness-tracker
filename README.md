@@ -1,48 +1,55 @@
 # 🏋️‍♂️ Nutrition and Fitness Tracker
 
-A full-stack web application designed to help users track daily meals, log workouts, and monitor health goals through interactive analytics.
+A full-stack web application for tracking daily activity and health metrics through interactive analytics. The current version is a working demo: a React dashboard backed by a FastAPI service that serves cleaned Fitbit activity data. Manual logging and user accounts are next on the roadmap (see below).
 
-🚀 **Live App:** [https://nutrition-and-fitness-tracker-kappa.vercel.app](https://nutrition-and-fitness-tracker-kappa.vercel.app)  
-⚡ **API Docs:** [https://nutrition-and-fitness-tracker-0jo4.onrender.com](https://nutrition-and-fitness-tracker-0jo4.onrender.com)
+🚀 **Live App:** https://nutrition-and-fitness-tracker-kappa.vercel.app  
+⚡ **API Docs:** https://nutrition-and-fitness-tracker-0jo4.onrender.com
 
 ---
 
 ## 📸 Dashboard Preview
 
 ![NutriFit Dashboard](./frontend/src/assets/dashboard-preview.png)
-*Modern dark-mode analytics dashboard showing step progress, caloric expenditure, and weekly activity trends.*
+*Dark-mode analytics dashboard showing step progress, calorie expenditure, water intake, sleep, and weekly activity trends.*
 
 ---
 
-## 🎯 Current Scope & Features
+## 🎯 Features
 
-* **Meal & Nutrition Logging:** Manually record daily meals, ingredients, and macronutrient intake.
-* **Fitness & Activity Metrics:** Log workouts and track step metrics, active energy expenditure, and sleep trends.
-* **Interactive Data Visualization:** Dynamic charts powered by Recharts for weekly calories, steps, and macronutrient distributions.
-* **Data Pipelines & Storage:** Cleaned dataset ingestion and local data handling powered by FastAPI and SQLite.
+* **Interactive dashboard:** step, calorie, water and sleep summary cards with progress against daily targets.
+* **Data visualisation:** charts built with Recharts for weekly steps and calories, plus a macronutrient distribution view.
+* **Data pipeline:** Fitbit activity data cleaned with Pandas, stored in SQLite and served through a FastAPI REST API.
+* **Auto-generated API docs:** interactive Swagger UI available at /docs.
+
+Planned
+
+[ ] Forms for logging meals, workouts and activity manually
+[ ] User accounts and authentication
+[ ] Dashboard driven by each user's own data
+[ ] Personal goal setting and progress tracking
 
 ---
 
 ## 🛠️ Tech Stack
 
-* **Frontend:** React, Vite, Tailwind CSS, Recharts, JavaScript (ES6+), HTML5, CSS3
-* **Backend:** Python, FastAPI, SQLite, Pandas (Data Cleaning)
+* **Frontend:** React, Vite, Tailwind CSS, Recharts, JavaScript (ES6+)
+* **Backend:** Python, FastAPI, SQLite, Pandas
 * **Deployment & Hosting:** Vercel (Frontend), Render (Backend)
 * **Tooling:** Git, GitHub, Visual Studio Code
 
 ---
 
-## 📊 Cleaned Dataset Overview
+## 📊 Dataset
 
-The backend integrates cleaned Fitbit activity data to provide benchmark health metrics:
+The backend uses cleaned Fitbit Fitness Tracker data (public Kaggle dataset, 2016) as benchmark health metrics.
 
 | Metric | Sample Values |
 | :--- | :--- |
-| **Total Cleaned Records** | 396 rows |
+| **Cleaned Records** | 396 rows |
 | **Average Daily Steps** | ~7,637 |
-| **Active Tracking Days** | April 12 – May 12 |
+| **Data range** | 12 April – 12 May 2026 |
 
-### Sample Data Preview
+### Sample
 
 | ActivityDate | TotalSteps | Calories |
 | :--- | :--- | :--- |
@@ -57,7 +64,7 @@ The backend integrates cleaned Fitbit activity data to provide benchmark health 
 ## 🏁 Getting Started
 
 ### Prerequisites
-* **Node.js** (v16 or higher)
+* **Node.js** (v18 or higher)
 * **Python** (v3.10 or higher)
 * **Git**
 
@@ -67,5 +74,40 @@ The backend integrates cleaned Fitbit activity data to provide benchmark health 
 
 ### 1. Clone the Repository
 ```bash
-git clone [https://github.com/Eude06/Nutrition-and-Fitness-tracker.git](https://github.com/Eude06/Nutrition-and-Fitness-tracker.git)
+git clone https://github.com/Eude06/Nutrition-and-Fitness-tracker.git
 cd Nutrition-and-Fitness-tracker
+
+### 2. Start the backend
+```bash
+cd backend
+python -m venv venv
+
+# macOS / Linux
+source venv/bin/activate
+# Windows
+venv\Scripts\activate
+
+pip install -r requirements.txt
+uvicorn main:app --reload
+
+The API runs at http://127.0.0.1:8000, with interactive docs at http://127.0.0.1:8000/docs.
+
+3. Start the frontend
+In a second terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+
+The app runs at http://localhost:5173.
+
+🗺️ Roadmap
+[ ] Manual meal and workout logging
+[ ] User registration and login
+[ ] Per-user dashboards
+[ ] Goal setting and streak tracking
+
+👤 Author
+
+Eude Milomo: GitHub(https://github.com/Eude06) · Portfolio(https://eude06.github.io/portfolio/)
